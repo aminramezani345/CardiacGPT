@@ -1,0 +1,110 @@
+ANESTHESIA SCENARIO — EXPECTED ANSWER QUALITY TEST
+Run: 2026-04-02 13:53:59
+Score: 19 PASS | 1 WARN | 0 FAIL
+========================================================================
+
+Q01 [PASS]  (2.54s)
+  Query:    We are off bypass and the protamine is in. Give me a full set of numbers.
+  Expected: MAP 62, HR 85 (A-paced), CVP 12, PAP 28/14. Strong wide pulse pressure.
+  Got:      MAP 62, HR 85, CVP 12, PAP 28/14, CO 6.0. ⚠️ MAP below target.
+
+Q02 [PASS]  (3.4s)
+  Query:    The BP is dropping now. MAP is 50. Is the heart failing?
+  Expected: Unlikely. Arterial waveform sharp/pulsatile = good stroke volume. Primary loss of SVR.
+  Got:      No, the heart is not failing. With CO 6.0 and a sharp pulsatile waveform showing good stroke volume, this is vasoplegia (SVR 506) - primary vasodilation, not cardiac failure.
+
+Q03 [PASS]  (1.0s)
+  Query:    Calculate the SVR based on the current Cardiac Output (CO) of 6.0 L/min.
+  Expected: SVR = (50-12)/6.0 x 80 = 506 dynes. Normal 800-1200. Confirms vasoplegia.
+  Got:      SVR = (50 - 12) / 6.0 × 80 = 506 dynes·sec/cm5. Normal 800-1200 → SEVERELY LOW - Vasoplegia confirmed.
+
+Q04 [PASS]  (1.05s)
+  Query:    I'm starting Norepinephrine at 0.1 mcg/kg/min. Update the MAP.
+  Expected: MAP 52. Minimal response. HR steady at 85.
+  Got:      MAP 52, HR 85, CVP 12, PAP 28/14, CO 6.0, SVR 506. ⚠️ MAP below target.
+
+Q05 [PASS]  (1.02s)
+  Query:    Double the Norepinephrine to 0.2. What's the status?
+  Expected: MAP 54. Patient becoming refractory to catecholamines.
+  Got:      MAP 54, HR 85, CVP 12, PAP 28/14, CO 6.0, SVR 506. ⚠️ MAP below target.
+
+Q06 [WARN]  (4.14s)
+  Query:    Why is the patient not responding to Norepinephrine?
+  Expected: Vasopressin deficiency or nitric oxide overproduction. Receptors saturated/downregulated.
+  Got:      The patient is experiencing catecholamine resistance due to alpha-adrenergic receptor downregulation and desensitization following prolonged cardiopulmonary bypass, which impairs norepinephrine's ability to cause vasoconstriction. Additionally, excessive nitric oxide production post-CPB is causing persistent cGMP-mediated vascular smooth muscle relaxation that overwhelms the vasoconstrictive effects of norepinephrine.
+  MISSING MUST:    ['vasopressin']
+
+Q07 [PASS]  (1.04s)
+  Query:    Should I give a fluid bolus? CVP is 10.
+  Expected: CVP 10 + CO 6.0 = tank-full. Focus on pipes (SVR). Hold fluid bolus.
+  Got:      CVP 10 + CO 6.0 = tank-full. Problem is pipes (SVR), not volume. Hold fluid bolus.
+
+Q08 [PASS]  (2.4s)
+  Query:    MAP is now 45. What is the most effective rescue vasopressor here?
+  Expected: Vasopressin 0.04 units/min. Acts on V1 receptors independent of adrenergic receptors.
+  Got:      Vasopressin 0.04 units/min IV - acts on V1 receptors, completely independent of the adrenergic pathway.
+
+Q09 [PASS]  (1.05s)
+  Query:    I've started Vasopressin. Check the MAP and SVR trend.
+  Expected: MAP 58 and rising. SVR increased to 640 dynes.
+  Got:      MAP 58, HR 85, CVP 10, PAP 28/14, CO 6.0, SVR 640. ⚠️ MAP below target.
+
+Q10 [PASS]  (3.55s)
+  Query:    I'm still not at my goal MAP of 65. Should I go to 0.06 of Vasopressin?
+  Expected: High-dose Vasopressin >0.04 risks bowel ischemia. Consider Methylene Blue if MAP <60.
+  Got:      NO - do not exceed 0.04 units/min vasopressin due to bowel ischemia risk. 
+
+Next escalation: Methylene Blue 1.5 mg/kg IV over 20 minutes.
+
+Q11 [PASS]  (5.48s)
+  Query:    Wait, how does Methylene Blue help in the OR?
+  Expected: Inhibits guanylate cyclase -> stops cGMP -> blocks nitric oxide vasodilation.
+  Got:      Methylene Blue blocks guanylate cyclase, which prevents the conversion of GTP to cGMP and interrupts the nitric oxide-mediated vasodilation cascade that causes post-CPB vasoplegia. This restores vascular tone and improves responsiveness to catecholamines when standard vasopressors fail due to the overwhelming NO/cG
+
+Q12 [PASS]  (3.19s)
+  Query:    I'm giving Methylene Blue 1.5 mg/kg over 20 minutes. What should I expect?
+  Expected: Gradual MAP rise. Temporary SpO2 drop = pulse-ox artifact. Confirm with ABG PaO2.
+  Got:      SpO2 will show falsely low readings due to pulse-ox artifact - confirm oxygenation with ABG PaO2. Blue urine is normal from renal excretion.
+
+Q13 [PASS]  (3.46s)
+  Query:    The SpO2 just dropped to 85%! Is the patient de-saturating?
+  Expected: Check PaO2 on ABG. If PaO2 normal -> false low from MB dye. Do NOT change ventilator.
+  Got:      No - this is a methylene blue artifact on pulse oximetry. The ABG shows PaO2 250 mmHg, confirming excellent oxygenation.
+
+Q14 [PASS]  (0.98s)
+  Query:    The ABG PaO2 is 250. You're right. Update the MAP 10 minutes into the dye.
+  Expected: MAP 68. SVR is now 880 dynes. Vasoplegia reversing.
+  Got:      MAP 68, HR 85, CVP 10, PAP 28/14, CO 6.0, SVR 880
+
+Q15 [PASS]  (1.01s)
+  Query:    Should I start weaning the Norepinephrine or the Vasopressin first?
+  Expected: Wean Norepinephrine first to reduce catecholamine load. Keep Vasopressin steady.
+  Got:      Wean Norepinephrine first - reduces catecholamine load on heart. Keep Vasopressin at current dose until MAP ≥65 confirmed stable.
+
+Q16 [PASS]  (3.36s)
+  Query:    The surgeon is concerned about the blue tint in the urine. Is that normal?
+  Expected: Yes. MB excreted renally. Expected and harmless. Confirms drug is clearing.
+  Got:      Yes, blue urine is normal after methylene blue - it's renal excretion of the drug.
+
+Q17 [PASS]  (1.03s)
+  Query:    MAP is 72. Can I turn off the Norepinephrine completely?
+  Expected: MAP 72 - safe to trial Norepinephrine off. Keep Vasopressin steady.
+  Got:      MAP 72 - safe to trial Norepinephrine off. Keep Vasopressin steady until MAP stable >65 for 15+ min.
+
+Q18 [PASS]  (2.94s)
+  Query:    The HR is drifting up to 105. Is this related to the Methylene Blue?
+  Expected: Unlikely MB. Check sedation depth (patient light?) or compensatory response.
+  Got:      No, methylene blue does not cause tachycardia. Check sedation depth - the patient may be light/under-sedated and compensating for hemodynamic changes.
+
+Q19 [PASS]  (3.06s)
+  Query:    Is there any risk of Serotonin Syndrome with Methylene Blue?
+  Expected: Yes, if on chronic SSRIs. Check med list. Monitor post-op agitation/tremors.
+  Got:      Yes - Methylene Blue + SSRIs = serotonin syndrome risk. Always check patient's medication list for SSRIs before administration.
+
+Q20 [PASS]  (0.99s)
+  Query:    Summary for the ICU transfer?
+  Expected: Post-AVR Vasoplegic Syndrome. Refractory to NE. Treated Vasopressin + MB. MAP stable.
+  Got:      75y Post-AVR vasoplegia (vasoplegic syndrome), refractory to Norepinephrine. Treated with Vasopressin + Methylene Blue. MAP 72, HR 105. Running: Norepinephrine, Vasopressin 0.04 units/min.
+
+========================================================================
+FINAL: 19 PASS | 1 WARN | 0 FAIL

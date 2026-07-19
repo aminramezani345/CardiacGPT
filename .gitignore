@@ -1,0 +1,43 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ---- Secrets / local env (NEVER commit) ----
+.env
+.env.*
+!.env.example
+
+# ---- Local migration backups ----
+*.bak
+
+# ---- Databases & local stores (regenerable) ----
+*.db
+*.sqlite
+*.sqlite3
+*.bin
+backend/adk_agents/.adk/
+
+# ---- Chroma vector stores (large binary data, regenerable via scraper) ----
+backend/scraper/medical_kb/
+backend/scraper/research_chunked_db/
+backend/scraper/drug_knowledge_db/
+backend/scraper/cardiac_research_chunked_db/
+backend/scraper/cardiac_research_db/
+
+# ---- Dead code kept on disk only (safe to delete) ----
+_OLD_nested_layout_safe_to_delete/
+backend/_OLD_agents_safe_to_delete/
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+build/
+
+# ---- OS ----
+.DS_Store
+**/.DS_Store

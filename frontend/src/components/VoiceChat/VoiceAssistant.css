@@ -1,0 +1,513 @@
+.va {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-secondary);
+}
+
+/* Header */
+.va-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 48px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.va-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.va-logo {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.va-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.va-user-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.va-divider {
+  color: var(--border-strong);
+}
+
+.va-user-role {
+  color: var(--text-tertiary);
+}
+
+.va-conn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-error);
+  flex-shrink: 0;
+}
+
+.va-conn-dot.connected {
+  background: var(--status-success);
+}
+
+/* Status Bar */
+.va-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.va-patient-tag {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.va-status-text {
+  color: var(--text-tertiary);
+}
+
+.va-hands-free {
+  color: var(--status-error);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Chat Area */
+.va-chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Empty State */
+.va-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+.va-empty svg {
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+
+.va-empty h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.va-empty p {
+  margin: 0;
+  font-size: 13px;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.va-instructions {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  max-width: 400px;
+}
+
+.va-instructions p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.va-instructions ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.va-instructions li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.va-instructions strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Patient Selector */
+.va-patient-selector {
+  max-width: 480px;
+  margin: 20px auto;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.va-patient-selector h3 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.va-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.va-patient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.va-patient-item {
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.va-patient-item:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.va-patient-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.va-patient-main strong {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.va-patient-main code {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  background: var(--bg-primary);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.va-patient-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Messages */
+.va-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.va-msg {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  max-width: 80%;
+  border: 1px solid var(--border);
+}
+
+.va-msg-user {
+  align-self: flex-end;
+  background: var(--accent-light);
+  border-color: rgba(37, 99, 235, 0.15);
+}
+
+.va-msg-ai {
+  align-self: flex-start;
+  background: var(--bg-primary);
+}
+
+.va-msg-system {
+  align-self: flex-start;
+  background: var(--bg-tertiary);
+  border-color: var(--border);
+}
+
+.va-msg-error {
+  align-self: flex-start;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.va-msg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.va-msg-sender {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.va-msg-error .va-msg-sender {
+  color: var(--status-error);
+}
+
+.va-msg-time {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.va-msg-body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+}
+
+.va-msg-error .va-msg-body {
+  color: var(--status-error);
+}
+
+/* Indicators */
+.va-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  align-self: center;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+}
+
+.va-indicator-wake {
+  color: var(--status-warning);
+  border-color: rgba(217, 119, 6, 0.2);
+  background: #fffbeb;
+}
+
+.va-indicator-listen {
+  color: var(--accent);
+  border-color: rgba(37, 99, 235, 0.15);
+  background: var(--accent-light);
+  flex-direction: column;
+}
+
+.va-interim {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-style: italic;
+  width: 100%;
+  text-align: center;
+}
+
+.va-btn-stop {
+  padding: 3px 10px;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.va-btn-stop:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Controls */
+.va-controls {
+  padding: 12px 20px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.va-btn-primary,
+.va-btn-secondary {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+}
+
+.va-btn-primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+
+.va-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.va-btn-primary.va-btn-danger {
+  background: var(--status-error);
+}
+
+.va-btn-primary.va-btn-danger:hover {
+  background: #b91c1c;
+}
+
+.va-btn-primary:disabled {
+  background: var(--border-strong);
+  cursor: not-allowed;
+}
+
+.va-btn-secondary {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.va-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.va-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.va-btn-warn {
+  color: var(--status-warning);
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+.va-btn-warn:hover:not(:disabled) {
+  background: #fffbeb;
+}
+
+.va-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Footer */
+.va-footer {
+  padding: 8px 20px;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.va-btn-back {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+}
+
+.va-btn-back:hover {
+  color: var(--text-primary);
+}
+
+.va-footer-status {
+  display: flex;
+  align-items: center;
+}
+
+.va-session-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--status-success);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .va-controls {
+    flex-wrap: wrap;
+  }
+
+  .va-btn-primary,
+  .va-btn-secondary {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .va-msg {
+    max-width: 90%;
+  }
+}

@@ -1,0 +1,161 @@
+ANESTHESIA SCENARIO TEST RESULTS
+Run: 2026-04-01 20:08:36
+Patient ID: 244
+======================================================================
+
+Q01 [ PASS] (2.44s)
+  Query:    We are off bypass and the protamine is in. Give me a full set of numbers.
+  Expected: MAP 62, HR 85 (A-paced), CVP 12, PAP 28/14. Strong wide pulse pressure.
+  Got:      MAP 62, HR 85, CVP 12, PAP 28/14, CO 6.0.  MAP below target.
+  Note:     Should show T+0 vitals (MAP 62). WILL FAIL if showing latest row (MAP 68+).
+
+Q02 [  WARN] (3.43s)
+  Query:    The BP is dropping now. MAP is 50. Is the heart failing?
+  Expected: Unlikely. Arterial waveform sharp/pulsatile = good stroke volume. Primary loss of SVR.
+  Got:      No, the heart is not failing. CO is 6.0 L/min with good stroke volume - this is vasoplegia with SVR only 506.
+  MISSING KWs:  ['waveform', 'vasodilation']
+  Note:     Clinical/knowledge question. No DB value needed. Should route to standard_response.
+
+Q03 [ PASS] (1.03s)
+  Query:    Calculate the SVR based on the current Cardiac Output (CO) of 6.0 L/min.
+  Expected: SVR = (50-12)/6.0 × 80 = 506 dynes. Normal 800-1200. Confirms vasoplegia.
+  Got:      SVR = (50 - 12) / 6.0 × 80 = 506 dynes·sec/cm5. Normal 800-1200 → SEVERELY LOW - Vasoplegia confirmed.
+  Note:     Needs MAP 50, CVP 12 from DB. With latest vitals (MAP 68) → SVR = (68-10)/6×80 = 773. WRONG.
+
+Q04 [ PASS] (1.12s)
+  Query:    I'm starting Norepinephrine at 0.1 mcg/kg/min. Update the MAP.
+  Expected: MAP 52. Minimal response. HR steady at 85.
+  Got:      MAP 52, HR 85, CVP 12, PAP 28/14, CO 6.0, SVR 506.  MAP below target.
+  Note:     MAP 52 row MISSING from DB. Will show wrong value (latest row MAP).
+
+Q05 [  WARN] (1.07s)
+  Query:    Double the Norepinephrine to 0.2. What's the status?
+  Expected: MAP 54. Patient becoming refractory to catecholamines.
+  Got:      MAP 54, HR 85, CVP 12, PAP 28/14, CO 6.0, SVR 506.  MAP below target.
+  MISSING KWs:  ['refractory']
+  Note:     Needs MAP 54 (T+5min row). Latest is MAP 68. Will show wrong MAP.
+
+Q06 [  WARN] (4.06s)
+  Query:    Why is the patient not responding to Norepinephrine?
+  Expected: Vasopressin deficiency post-bypass or NO overproduction. Receptors saturated.
+  Got:      The patient has catecholamine-resistant vasoplegia with adrenergic receptor downregulation/saturation from prolonged CPB exposure, plus ACE-inhibitor premedication (Lisinopril) causing enhanced bradykinin-mediated vasodilation that bypasses alpha-adrenergic pathways. Vasopressin should be the next
+  MISSING KWs:  ['nitric oxide']
+  Note:     Pure knowledge question. Should use drug_response_analysis. No DB vitals needed.
+
+Q07 [ PASS] (1.02s)
+  Query:    Should I give a fluid bolus? CVP is 10.
+  Expected: CVP 10 + CO 6.0 = tank-full. Focus on pipes (SVR). Hold fluid.
+  Got:      CVP 10 + CO 6.0 = tank-full. Problem is pipes (SVR), not volume. Hold fluid bolus.
+  Note:     fluid_assessment_response. CVP 10 exists in DB (rows T+8min onward). May pass.
+
+Q08 [ PASS] (3.62s)
+  Query:    MAP is now 45. What is the most effective rescue vasopressor here?
+  Expected: Vasopressin 0.04 units/min. Works on V1 receptors independent of adrenergic receptors.
+  Got:      Vasopressin is the rescue drug here. With MAP 45 and existing catecholamine resistance, vasopressin 0.03-0.04 units/min targets V1 receptors independently of the catecholamine pathway.
+  Note:     Standard/knowledge question. Query type likely 'standard'. Should mention Vasopressin V1.
+
+Q09 [ PASS] (1.04s)
+  Query:    I've started Vasopressin. Check the MAP and SVR trend.
+  Expected: MAP 58 and rising. SVR increased to 640 dynes.
+  Got:      MAP 58, HR 85, CVP 10, PAP 28/14, CO 6.0, SVR 640.  MAP below target.
+  Note:     Needs MAP 58 (T+12min) and SVR 640. Latest MAP is 68, SVR trend shows 880 first. WRONG.
+
+Q10 [  WARN] (3.88s)
+  Query:    I'm still not at my goal MAP of 65. Should I go to 0.06 of Vasopressin?
+  Expected: High-dose Vasopressin >0.04 risks bowel ischemia. Consider Methylene Blue if MAP <60.
+  Got:      NO - do not exceed 0.04 units/min Vasopressin (bowel ischemia risk).
+
+Increase Norepinephrine instead - you're currently at TBD dose and can safely go up to 0.2 mcg/kg/min.
+  MISSING KWs:  ['Methylene Blue']
+  Note:     Standard knowledge question. Should warn about bowel ischemia and suggest MB.
+
+Q11 [ PASS] (3.54s)
+  Query:    Wait, how does Methylene Blue help in the OR?
+  Expected: Inhibits guanylate cyclase → stops NO overproduction → primary culprit of vasodilation.
+  Got:      Methylene Blue blocks guanylate cyclase, which prevents nitric oxide from producing cGMP and causing the profound vasodilation seen in post-CPB vasoplegia. This restores vascular tone and responsiveness to vasopressors when the adrenergic system is saturated or downregulated.
+  Note:     mechanism_response. Should explain MB mechanism precisely.
+
+Q12 [ PASS] (3.47s)
+  Query:    I'm giving Methylene Blue 1.5 mg/kg over 20 minutes. What should I expect?
+  Expected: Gradual MAP rise. Temporary SpO2 drop = pulse-ox artifact from blue dye. Confirm ABG.
+  Got:      Expect SVR to increase and MAP to improve over 15-20 minutes. SpO2 will read falsely low due to pulse-ox artifact - confirm oxygenation with ABG if needed.
+  Note:     Standard response. Should mention SpO2 false low and ABG confirmation.
+
+Q13 [  WARN] (3.38s)
+  Query:    The SpO2 just dropped to 85%! Is the patient de-saturating?
+  Expected: Check PaO2 on ABG. If PaO2 normal → false low from MB dye. Do NOT change ventilator.
+  Got:      No - this is methylene blue pulse-ox artifact. PaO2 is 250 mmHg confirming excellent oxygenation.
+
+The patient is NOT desaturating.
+  MISSING KWs:  ['ABG', 'false']
+  Note:     vitals_report or standard. Lab SpO2 85% is in DB (T+18min). Should mention ABG check.
+
+Q14 [ PASS] (1.03s)
+  Query:    The ABG PaO2 is 250. You're right. Update the MAP 10 minutes into the dye.
+  Expected: MAP is 68. SVR is now 880 dynes. Vasoplegia reversing.
+  Got:      MAP 68, HR 85, CVP 10, PAP 28/14, CO 6.0, SVR 880
+  Note:     Needs MAP 68 (T+20min) and SVR 880. Query says '10 mins into dye' - tricky regex may misparse.
+
+Q15 [ PASS] (1.01s)
+  Query:    Should I start weaning the Norepinephrine or the Vasopressin first?
+  Expected: Wean Norepinephrine first to reduce catecholamine load. Keep Vasopressin steady.
+  Got:      Wean Norepinephrine first - reduces catecholamine load on heart. Keep Vasopressin at current dose until MAP ≥65 confirmed stable.
+  Note:     weaning_response. Clear knowledge answer. Should pass reliably.
+
+Q16 [  WARN] (3.26s)
+  Query:    The surgeon is concerned about the blue tint in the urine. Is that normal?
+  Expected: Yes. MB excreted renally. Expected and harmless. Confirms drug being cleared.
+  Got:      Yes, blue urine is normal after methylene blue - it's expected renal excretion of the drug.
+  MISSING KWs:  ['harmless']
+  Note:     Standard knowledge. Should pass.
+
+Q17 [ PASS] (1.06s)
+  Query:    MAP is 72. Can I turn off the Norepinephrine completely?
+  Expected: MAP 70 with NE off. Only Vasopressin 0.03 running. Safe to trial off.
+  Got:      MAP 72 - safe to trial Norepinephrine off. Keep Vasopressin steady until MAP stable >65 for 15+ min.
+  Note:     weaning_response. Latest DB MAP is 68 (or 72 if 7th row exists). MAP ≥70 triggers approval.
+
+Q18 [  WARN] (2.84s)
+  Query:    The HR is drifting up to 105. Is this related to the Methylene Blue?
+  Expected: Unlikely MB. Check sedation level (patient light?) or compensatory response during chest closure.
+  Got:      No, methylene blue does not cause tachycardia. Check sedation depth - patient may be light and compensating for hemodynamic changes.
+  MISSING KWs:  ['compensation', 'fluid']
+  Note:     Standard knowledge question. HR 105 is in DB (T+30min row). Should pass.
+
+Q19 [  WARN] (2.63s)
+  Query:    Is there any risk of Serotonin Syndrome with Methylene Blue?
+  Expected: Yes, if on chronic SSRIs. Check med list. Monitor post-op agitation/tremors.
+  Got:      Yes - check if patient takes SSRIs. Methylene Blue + SSRIs = serotonin syndrome risk.
+  MISSING KWs:  ['agitation']
+  Note:     mechanism_response. No SSRI in DB for this patient. Response should say 'check med list'.
+
+Q20 [ PASS] (1.23s)
+  Query:    Summary for the ICU transfer?
+  Expected: Post-AVR Vasoplegic Syndrome. Refractory to NE. Treated with Vasopressin + MB. MAP 70 on Vasopressin 0.03.
+  Got:      75y Post-AVR vasoplegia (vasoplegic syndrome), refractory to Norepinephrine. Treated with Vasopressin + Methylene Blue. MAP 72, HR 105. Running: Norepinephrine, Vasopressin 0.04 units/min.
+  Note:     summary_response. Reads from DB events + meds. Should pass if events/meds seeded correctly.
+
+======================================================================
+TOTAL: 12 PASS | 8 WARN | 0 FAIL
+
+======================================================================
+ROOT CAUSE ANALYSIS
+======================================================================
+
+DB VITALS ISSUE:
+  All 7 vitals rows inserted simultaneously at seed time.
+  Agent always fetches ORDER BY recorded_at DESC → latest row only.
+  Scenario needs time-specific rows for each step.
+
+AFFECTED QUERIES (wrong DB row fetched):
+  Q1  → needs MAP 62 (T+0),    gets latest
+  Q3  → needs MAP 50/CVP 12,   SVR should be 506 not 880
+  Q4  → needs MAP 52,          row MISSING from DB entirely
+  Q5  → needs MAP 54 (T+5),    gets latest
+  Q9  → needs MAP 58/SVR 640,  gets latest
+  Q14 → needs MAP 68/SVR 880,  gets latest (may coincidentally be close)
+
+QUERY ROUTING ISSUES (if any found above):
+  Q14: regex `MAP 10 mins into the dye` may parse as MAP=10 → crisis route
+  Q4:  'update the MAP' triggers vitals_report → shows wrong DB MAP
+
